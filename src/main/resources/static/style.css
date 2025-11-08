@@ -1,0 +1,149 @@
+/* Apple Minimal UI Theme */
+
+:root {
+    --bg: #fafafa;
+    --card: #ffffff;
+    --text: #1f1f1f;
+    --muted: #8a8a8a;
+    --border: #e6e6e6;
+    --primary: #007aff;
+    --primary-hover: #006be6;
+    --danger: #d70015;
+    --radius: 12px;
+}
+
+* { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "SF Pro", "Inter", sans-serif; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+}
+
+.page {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 18px;
+}
+
+.app-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+/* Cards */
+.card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+}
+
+/* Inputs */
+.form-row {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+
+input {
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 15px;
+    background: #fff;
+    outline: none;
+    transition: border .2s, box-shadow .2s;
+}
+
+input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0,122,255,.25);
+}
+
+/* Buttons */
+.button-row { margin-top: 14px; display: flex; gap: 10px; }
+
+button {
+    padding: 10px 16px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    border: none;
+    font-weight: 500;
+    font-size: 15px;
+    transition: background .2s;
+}
+
+.primary {
+    background: var(--primary);
+    color: white;
+}
+
+.primary:hover {
+    background: var(--primary-hover);
+}
+
+.secondary {
+    background: #f2f2f2;
+    color: var(--text);
+}
+
+.secondary:hover {
+    background: #ebebeb;
+}
+
+button.danger {
+    background: var(--danger);
+    color: white;
+}
+
+button.danger:hover {
+    opacity: .9;
+}
+
+/* Messages */
+.msg, .err {
+    padding: 10px 12px;
+    border-radius: var(--radius);
+    margin-top: 12px;
+    display: none;
+    font-size: 14px;
+}
+
+.msg { background: #e8fff0; color: #006b2e; border:1px solid #b7f5cf; }
+.err { background: #ffecec; color: #8b0000; border:1px solid #ffd4d4; }
+
+/* Table */
+.table-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+
+.filter {
+    width: 230px;
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: #fff;
+}
+
+.table-wrap { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+
+table { width: 100%; border-collapse: collapse; }
+
+th, td {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+th { background: #f7f7f7; font-weight: 600; }
+
+td:last-child { text-align: right; }
+
+tr:hover td { background: #f9f9f9; }
+
+.muted { text-align: center; color: var(--muted); }
+
+/* Hide elements */
+.hidden { display: none !important; }

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <title>Student Quick Manager</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="page">
+
+    <h1 class="app-title">Student Quick Manager</h1>
+
+    <!-- Form Card -->
+    <div class="card">
+        <h2 id="formTitle">Add Student</h2>
+
+        <form id="studentForm" autocomplete="off">
+
+            <input type="hidden" id="studentId"/>
+
+            <div class="form-row">
+                <input name="rollNumber" id="rollNumber" placeholder="Roll Number *" required />
+                <input name="firstName" id="firstName" placeholder="First Name *" required />
+                <input name="lastName" id="lastName" placeholder="Last Name *" required />
+                <input name="email" id="email" placeholder="Email" type="email" />
+            </div>
+
+            <div class="button-row">
+                <button type="submit" id="addBtn" class="primary">Add</button>
+                <button type="button" id="updateBtn" class="primary hidden">Update</button>
+                <button type="button" id="cancelBtn" class="secondary hidden">Cancel</button>
+            </div>
+
+            <p id="message" class="msg"></p>
+            <p id="errorBox" class="err"></p>
+
+        </form>
+    </div>
+
+    <!-- Student Table -->
+    <div class="card">
+        <div class="table-header">
+            <h2>Students</h2>
+            <input id="filterBox" class="filter" placeholder="Search by name or roll..."/>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Roll No.</th>
+                    <th>First</th>
+                    <th>Last</th>
+                    <th>Email</th>
+                    <th style="width:150px;text-align:right;">Actions</th>
+                </tr>
+                </thead>
+                <tbody id="studentsTbody">
+                <tr><td colspan="5" class="muted">Loading…</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
